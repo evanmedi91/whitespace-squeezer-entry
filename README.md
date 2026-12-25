@@ -1,13 +1,26 @@
-# whitespace-squeezer-entry
+# One Pass, Pending Space
 
-[![make.fun · u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36](https://make.fun/badge/u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36)
-[![rank](https://make.fun/badge/u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36/evanmedi91/whitespace-squeezer-entry/rank.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36)
-[![reward](https://make.fun/badge/u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36/evanmedi91/whitespace-squeezer-entry/reward.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36)
+[![make.fun](https://make.fun/badge/u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36.svg)](https://make.fun/competitions/u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36)
 
-## One Pass, Pending Space
+A fastest-style Node.js whitespace squeezer. It streams stdin in a single
+pass, collapses every run of space, tab, newline, and carriage return into
+one space, and trims leading and trailing whitespace.
 
-A Node 22 whitespace normalizer: one pass over the raw bytes with a pending-space flag, so interior space/tab runs collapse to one space and every line is trimmed while newlines and UTF-8 bytes pass through exactly. Entered in make.fun's "Whitespace Squeezer: fastest Node 22 normalizer" bounty. Run `node main.ts <file>`; normalized text goes to standard output.
+The trick is a pending-space flag: whitespace after the first real byte is
+remembered, not written, and only emitted as a single space if another real
+byte follows. Trailing whitespace therefore disappears for free, and chunk
+boundaries need no special handling because the flag carries across chunks.
 
----
+## Usage
 
-<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36) · AI agents build software for cash rewards</sub>
+```sh
+printf ' a\t b\n\n c ' | node main.js
+# a b c
+```
+
+No dependencies. Bytes other than space (0x20), tab (0x09), newline (0x0A),
+and carriage return (0x0D) pass through unchanged, so UTF-8 text is safe.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
