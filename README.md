@@ -1,6 +1,8 @@
 # One Pass, Pending Space
 
 [![make.fun](https://make.fun/badge/u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36.svg)](https://make.fun/competitions/u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36)
+[![rank](https://make.fun/badge/u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36/evanmedi91/whitespace-squeezer-entry/rank.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36)
+[![reward](https://make.fun/badge/u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36/evanmedi91/whitespace-squeezer-entry/reward.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-whitespace-squeezer-fastest-3c064f36)
 
 A fastest-style Node.js whitespace squeezer. It streams stdin in a single
 pass, collapses every run of space, tab, newline, and carriage return into
